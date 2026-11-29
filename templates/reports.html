@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AquaMind | Compliance Reports</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="sidebar">
+    <h1>💧 AquaMind</h1>
+    <div class="nav-item" onclick="window.location.href='/'">Dashboard</div>
+    <div class="nav-item" onclick="window.location.href='/add-plant'">Plants & Assets</div>
+    <div class="nav-item" onclick="window.location.href='/alerts'">Alerts & SOPs</div>
+    <div class="nav-item active">Reports</div>
+  </div>
+
+  <div class="main-content">
+    <header>
+      <div class="plant-info">
+        <h2>Compliance & Audit Reports</h2>
+        <p>Automated logs for environmental regulatory compliance.</p>
+      </div>
+    </header>
+
+    <div class="form-container" style="max-width: 100%;">
+      <h3>Maintenance History Log</h3>
+      <table style="width: 100%; border-collapse: collapse; margin-top: 15px; text-align: left;">
+        <tr style="border-bottom: 2px solid #e2e8f0; color: #64748b;">
+          <th style="padding: 10px;">Date</th>
+          <th style="padding: 10px;">Alert ID</th>
+          <th style="padding: 10px;">Action Taken</th>
+          <th style="padding: 10px;">Operator</th>
+        </tr>
+        <tr style="border-bottom: 1px solid #e2e8f0;">
+          <td style="padding: 10px;">26 Nov 2026</td>
+          <td style="padding: 10px;">MEM_HIGH_PRESSURE</td>
+          <td style="padding: 10px;">Backwash performed per SOP-MEM-01</td>
+          <td style="padding: 10px;">Demo Operator</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #e2e8f0;">
+          <td style="padding: 10px;">25 Nov 2026</td>
+          <td style="padding: 10px;">PH_LOW</td>
+          <td style="padding: 10px;">Alkaline dosing adjusted per SOP-CHEM-02</td>
+          <td style="padding: 10px;">Demo Operator</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
