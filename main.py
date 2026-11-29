@@ -107,5 +107,12 @@ def acknowledge():
         
     return jsonify({"ok": True, "acknowledged": alert_id})
 
+@app.route("/api/get-logs")
+def get_logs():
+    if os.path.exists(LOG_FILE):
+        with open(LOG_FILE) as f:
+            return jsonify(json.load(f))
+    return jsonify([])
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8080)
