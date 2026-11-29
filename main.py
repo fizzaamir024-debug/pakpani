@@ -136,11 +136,28 @@ def save_plant():
     save_sensors(data)
         
     return jsonify({"ok": True})
+
+@app.route("/api/save-plant", methods=["POST"])
+def save_plant():
+    plant_name = request.json.get("name")
+    if not plant_name:
+        return jsonify({"ok": False, "error": "No name provided"})
         
-    # Add the new plant
-    plants.append(plant_name)
-    with open(PLANTS_FILE, "w") as f:
-        json.dump(plants, f, indent=2)
+    # 1. Save to the list of plants
+    plants = []
+    if os.path.exists(PLANTS_FILE):
+        with open(PLANTS_FILE) as f:
+            plants = json.load(f)
+            
+    if plant_name not in plants and len(plants) < 3:
+        plants.append(plant_name)
+        with open(PLANTS_FILE, "w") as f:
+            json.dump(plants, f, indent=2)
+            
+    # 2. UPDATE THE ACTIVE DASHBOARD PLANT
+    data = load_sensors()
+    data["plant"] = plant_name
+    save_sensors(data)
         
     return jsonify({"ok": True})
 
@@ -151,5 +168,10 @@ def get_plants():
             return jsonify(json.load(f))
     return jsonify([])
 
+@app.route("/dashboard")
+def dashboard():
+    return render_template("dashboard.html")
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8080)
+  
