@@ -67,7 +67,7 @@
       const data = await res.json();
       if (data.ok) {
         alert("Success! Digital Twin created for " + name + ". Redirecting to dashboard...");
-        window.location.href = "/";
+        window.location.href = "/dashboard";
       } else {
         alert("Error: " + data.error);
       }
