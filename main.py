@@ -31,8 +31,8 @@ def save_sensors(data):
         json.dump(data, f, indent=2)
 
 @app.route("/")
-def dashboard():
-    return render_template("dashboard.html")
+def home():
+    return render_template("index.html")
 
 @app.route("/add-plant")
 def add_plant():
