@@ -24,26 +24,45 @@
     <div class="form-container" style="max-width: 100%;">
       <h3>Maintenance History Log</h3>
       <table style="width: 100%; border-collapse: collapse; margin-top: 15px; text-align: left;">
-        <tr style="border-bottom: 2px solid #e2e8f0; color: #64748b;">
-          <th style="padding: 10px;">Date</th>
-          <th style="padding: 10px;">Alert ID</th>
-          <th style="padding: 10px;">Action Taken</th>
-          <th style="padding: 10px;">Operator</th>
-        </tr>
-        <tr style="border-bottom: 1px solid #e2e8f0;">
-          <td style="padding: 10px;">26 Nov 2026</td>
-          <td style="padding: 10px;">MEM_HIGH_PRESSURE</td>
-          <td style="padding: 10px;">Backwash performed per SOP-MEM-01</td>
-          <td style="padding: 10px;">Demo Operator</td>
-        </tr>
-        <tr style="border-bottom: 1px solid #e2e8f0;">
-          <td style="padding: 10px;">25 Nov 2026</td>
-          <td style="padding: 10px;">PH_LOW</td>
-          <td style="padding: 10px;">Alkaline dosing adjusted per SOP-CHEM-02</td>
-          <td style="padding: 10px;">Demo Operator</td>
-        </tr>
+        <thead>
+          <tr style="border-bottom: 2px solid #e2e8f0; color: #64748b;">
+            <th style="padding: 10px;">Date & Time</th>
+            <th style="padding: 10px;">Alert ID</th>
+            <th style="padding: 10px;">Action Taken</th>
+            <th style="padding: 10px;">Operator</th>
+          </tr>
+        </thead>
+        <tbody id="log-table-body">
+          <!-- JavaScript will load the real logs here -->
+        </tbody>
       </table>
     </div>
   </div>
+
+  <script>
+    async function loadLogs() {
+      const res = await fetch("/api/get-logs");
+      const logs = await res.json();
+      const table = document.getElementById("log-table-body");
+      
+      if (logs.length === 0) {
+        table.innerHTML = "<tr><td colspan='4' style='padding: 10px;'>No logs found. Go to the dashboard and acknowledge an alert.</td></tr>";
+        return;
+      }
+      
+      // Show newest logs first
+      logs.reverse().forEach(log => {
+        table.innerHTML += `
+          <tr style="border-bottom: 1px solid #e2e8f0;">
+            <td style="padding: 10px;">${log.date}</td>
+            <td style="padding: 10px;"><strong>${log.alert_id}</strong></td>
+            <td style="padding: 10px;">${log.action}</td>
+            <td style="padding: 10px;">${log.operator}</td>
+          </tr>
+        `;
+      });
+    }
+    loadLogs();
+  </script>
 </body>
 </html>
