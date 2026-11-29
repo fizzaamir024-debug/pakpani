@@ -123,6 +123,9 @@ def save_plant():
     if not plant_name:
         return jsonify({"ok": False, "error": "No name provided"})
         
+    # Fix: Make sure the data folder exists before saving!
+    os.makedirs("data", exist_ok=True)
+        
     plants = []
     if os.path.exists(PLANTS_FILE):
         with open(PLANTS_FILE) as f:
