@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AquaMind | Add Plant</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="sidebar">
+    <h1>💧 AquaMind</h1>
+    <div class="nav-item" onclick="window.location.href='/'">Dashboard</div>
+    <div class="nav-item active">Plants & Assets</div>
+    <div class="nav-item">Alerts & SOPs</div>
+  </div>
+
+  <div class="main-content">
+    <header>
+      <div class="plant-info">
+        <h2>Onboard a New Treatment Plant</h2>
+        <p>Enter the physical design and sensor details to configure the digital twin.</p>
+      </div>
+    </header>
+
+    <div class="form-container">
+      <form id="plantForm">
+        <div class="form-group">
+          <label>Plant Name</label>
+          <input type="text" id="plantName" placeholder="e.g., Lahore Textile Factory #3" required>
+        </div>
+        <div class="form-group">
+          <label>Treatment Capacity (m³/day)</label>
+          <input type="number" id="capacity" placeholder="e.g., 500" required>
+        </div>
+        <div class="form-group">
+          <label>Primary Treatment Type</label>
+          <select id="treatmentType">
+            <option value="MBBR">Moving Bed Biofilm Reactor (MBBR)</option>
+            <option value="SBR">Sequencing Batch Reactor (SBR)</option>
+            <option value="Activated Sludge">Activated Sludge</option>
+          </select>
+        </div>
+        <h3 style="margin-top: 30px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;">Installed Sensors</h3>
+        <div class="checkbox-grid">
+          <label><input type="checkbox" checked> pH Sensor</label>
+          <label><input type="checkbox" checked> Flow Meter</label>
+          <label><input type="checkbox" checked> Membrane Pressure</label>
+          <label><input type="checkbox" checked> Turbidity (NTU)</label>
+          <label><input type="checkbox"> Dissolved Oxygen (DO)</label>
+          <label><input type="checkbox"> H2S Gas Sensor</label>
+        </div>
+        <button type="button" class="primary" style="margin-top: 30px;" onclick="submitPlant()">Deploy Digital Twin</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function submitPlant() {
+      const name = document.getElementById('plantName').value;
+      if(!name) { alert("Please enter a plant name."); return; }
+      alert("Success! Digital Twin created for " + name + ". Redirecting to dashboard...");
+      window.location.href = "/";
+    }
+  </script>
+</body>
+</html>
