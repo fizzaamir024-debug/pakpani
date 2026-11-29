@@ -81,7 +81,13 @@ async function simulate(fault) {
 }
 
 async function acknowledge(id) {
-  alert("Alert acknowledged. Logged to maintenance history.");
+  // Send the alert ID to the server so it can be logged
+  await fetch("/api/acknowledge", {
+    method: "POST", 
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({alert_id: id})
+  });
+  alert("Alert acknowledged. Logged to compliance reports.");
 }
 
 refresh();
