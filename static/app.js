@@ -81,11 +81,13 @@ async function simulate(fault) {
 }
 
 async function acknowledge(id) {
-  // Send the alert ID to the server so it can be logged
+  // Grab the current plant name from the title on the dashboard
+  const currentPlant = document.getElementById("plant-name").textContent;
+
   await fetch("/api/acknowledge", {
     method: "POST", 
     headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({alert_id: id})
+    body: JSON.stringify({alert_id: id, plant_name: currentPlant}) // <-- NEW
   });
   alert("Alert acknowledged. Logged to compliance reports.");
 }
