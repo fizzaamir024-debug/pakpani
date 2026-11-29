@@ -1,48 +1,76 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>AquaMind | IoT Enabled Wastewater Management</title>
+  <title>AquaMind | Making Every Drop Count</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
-<body style="display: block; height: auto; overflow: auto; background: #ffffff;">
+<body style="display: block; height: auto; overflow: auto; background: #ffffff; font-family: 'Inter', system-ui, sans-serif;">
 
   <!-- Navigation Bar -->
-  <nav style="display: flex; justify-content: space-between; align-items: center; padding: 20px 50px; background: #ffffff; border-bottom: 1px solid #e2e8f0;">
-    <div style="font-size: 1.5em; font-weight: 800; color: #1e3a8a; display: flex; align-items: center; gap: 10px;">
-      💧 AquaMind
+  <nav style="display: flex; justify-content: space-between; align-items: center; padding: 20px 50px; background: #ffffff;">
+    <div style="font-size: 1.6em; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 10px;">
+      <span style="font-size: 1.2em;">💧</span> AquaMind
     </div>
-    <div style="display: flex; gap: 30px; font-weight: 600; color: #475569; font-size: 0.9em;">
-      <span style="cursor: pointer;">HOME</span>
-      <span style="cursor: pointer;">ABOUT US</span>
-      <span style="cursor: pointer;">CONNECT</span>
-      <a href="/dashboard" style="text-decoration: none; color: #1e3a8a; background: #eff6ff; padding: 10px 20px; border-radius: 8px;">LAUNCH PLATFORM</a>
+    <div style="display: flex; gap: 30px; font-weight: 600; color: #475569; font-size: 0.95em; align-items: center;">
+      <span style="cursor: pointer;">Home</span>
+      <span style="cursor: pointer;">About Us</span>
+      <span style="cursor: pointer;">Connect</span>
+      <a href="/dashboard" style="text-decoration: none; color: white; background: #2563eb; padding: 10px 24px; border-radius: 8px; font-weight: 600; transition: 0.2s;">Launch Platform</a>
     </div>
   </nav>
 
   <!-- Hero Section -->
-  <div style="display: flex; align-items: center; justify-content: space-between; padding: 80px 50px; max-width: 1200px; margin: 0 auto;">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 100px 50px; max-width: 1200px; margin: 0 auto; min-height: 75vh;">
     
-    <!-- Left Text -->
-    <div style="max-width: 500px;">
-      <h1 style="font-size: 3em; color: #0f172a; line-height: 1.1; margin-bottom: 20px;">
-        Transforming water assets so you can be <span style="color: #2563eb;">Resilient</span>
+    <!-- Left Text (Exactly from your sketch) -->
+    <div style="max-width: 550px;">
+      <h1 style="font-size: 3.5em; color: #0f172a; line-height: 1.1; margin-bottom: 20px; font-weight: 800; letter-spacing: -1px;">
+        Making Every Drop Count
       </h1>
-      <p style="font-size: 1.1em; color: #64748b; line-height: 1.6; margin-bottom: 30px;">
-        IoT enabled platform to drive operational excellence in ETP and STP management. We act as the digital doctor for your wastewater plants, ensuring compliance and zero downtime.
+      <h2 style="font-size: 1.8em; color: #2563eb; margin-bottom: 25px; font-weight: 600;">
+        Through Intelligent Water Solutions
+      </h2>
+      <p style="font-size: 1.15em; color: #475569; line-height: 1.6; margin-bottom: 40px;">
+        An intelligent, IoT-powered platform designed to optimize ETP and STP operations, monitor water resources in real time, and help industries move towards water sustainability and neutrality.
       </p>
       <div style="display: flex; gap: 15px;">
-        <a href="/dashboard" style="text-decoration: none; background: #0f172a; color: white; padding: 12px 24px; border-radius: 8px; font-weight: 600;">View Live Demo</a>
-        <a href="/add-plant" style="text-decoration: none; background: white; color: #0f172a; border: 2px solid #0f172a; padding: 12px 24px; border-radius: 8px; font-weight: 600;">Onboard a Plant</a>
+        <a href="/dashboard" style="text-decoration: none; background: #2563eb; color: white; padding: 14px 32px; border-radius: 8px; font-weight: 600; font-size: 1.1em; box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);">Go to Dashboard</a>
+        <a href="/add-plant" style="text-decoration: none; background: white; color: #0f172a; border: 2px solid #e2e8f0; padding: 14px 32px; border-radius: 8px; font-weight: 600; font-size: 1.1em;">Onboard a Plant</a>
       </div>
     </div>
 
-    <!-- Right Image (Using a clean CSS graphic to mimic the reference) -->
-    <div style="width: 500px; height: 350px; background: #f1f5f9; border-radius: 20px; border: 2px dashed #cbd5e1; display: flex; justify-content: center; align-items: center; position: relative;">
-        <div style="text-align: center; color: #94a3b8;">
-          <div style="font-size: 4em; margin-bottom: 10px;">🏭</div>
-          <h3>Digital Twin Interface</h3>
-          <p style="font-size: 0.9em; max-width: 250px; margin: 0 auto;">Live IoT monitoring, AI predictions, and SOP guidance.</p>
-        </div>
+    <!-- Right Image (Using an SVG vector illustration to match your reference) -->
+    <div style="width: 550px; position: relative;">
+      <!-- This is a clean, modern SVG illustration of a person with a blue dashboard -->
+      <svg viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Background Shapes -->
+        <circle cx="250" cy="250" r="200" fill="#f8fafc" />
+        
+        <!-- The Monitor/Dashboard -->
+        <rect x="150" y="120" width="300" height="220" rx="15" fill="#e2e8f0" stroke="#0f172a" stroke-width="6"/>
+        <rect x="170" y="140" width="260" height="180" rx="8" fill="#3b82f6" />
+        
+        <!-- Dashboard UI Elements (Chart) -->
+        <path d="M190 260 Q 230 200, 270 260 T 350 240 T 410 280" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="350" cy="240" r="6" fill="#ffffff" />
+        <circle cx="410" cy="280" r="6" fill="#ffffff" />
+        <rect x="190" y="160" width="80" height="12" rx="6" fill="#bfdbfe" />
+        <rect x="190" y="180" width="50" height="8" rx="4" fill="#93c5fd" />
+        
+        <!-- Monitor Stand -->
+        <rect x="280" y="340" width="40" height="50" fill="#0f172a" />
+        <rect x="220" y="390" width="160" height="15" rx="5" fill="#0f172a" />
+
+        <!-- The Person (Standing on the left) -->
+        <path d="M 120 400 L 120 280 L 140 240 L 160 250 L 160 320 L 140 400 Z" fill="#1e293b"/>
+        <!-- Arm -->
+        <path d="M 150 260 Q 180 280, 200 280" stroke="#1e293b" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <!-- Head -->
+        <circle cx="140" cy="210" r="20" fill="#1e293b" />
+        <path d="M 130 200 Q 140 195 150 200" stroke="#ffffff" stroke-width="2" fill="none" />
+        <!-- Shirt -->
+        <path d="M 120 250 L 160 250 L 160 310 L 120 310 Z" fill="#2563eb" />
+      </svg>
     </div>
 
   </div>
