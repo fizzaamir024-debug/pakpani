@@ -82,5 +82,30 @@ def simulate():
     save_sensors(data)
     return jsonify({"ok": True, "sensors": data["sensors"], "alerts": evaluate(data["sensors"])})
 
+@app.route("/api/acknowledge", methods=["POST"])
+def acknowledge():
+    alert_id = request.json.get("alert_id")
+    log = []
+    
+    # Read existing logs if they exist
+    if os.path.exists(LOG_FILE):
+        with open(LOG_FILE) as f:
+            log = json.load(f)
+            
+    # Add the new acknowledgement
+    import datetime
+    log.append({
+        "date": datetime.datetime.now().strftime("%d %b %Y, %H:%M"),
+        "alert_id": alert_id, 
+        "operator": "Fizza (Admin)",
+        "action": "Followed SOP instructions"
+    })
+    
+    # Save it back to the file
+    with open(LOG_FILE, "w") as f:
+        json.dump(log, f, indent=2)
+        
+    return jsonify({"ok": True, "acknowledged": alert_id})
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8080)
