@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AquaMind | WWTP SaaS</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="sidebar">
+    <h1>💧 AquaMind</h1>
+    <div class="nav-item active">Dashboard</div>
+    <div class="nav-item" onclick="window.location.href='/add-plant'">Plants & Assets</div>
+    <div class="nav-item">Alerts & SOPs</div>
+    <div class="nav-item">Reports</div>
+  </div>
+
+  <div class="main-content">
+    <header>
+      <div class="plant-info">
+        <h2 id="plant-name">Loading...</h2>
+        <p>Live ETP Telemetry & Diagnostics</p>
+      </div>
+      <div class="header-scores">
+        <div class="score-box">
+          <span class="score-label">Health Score</span>
+          <span id="health-score" class="score ok">100</span>
+        </div>
+        <span id="status-badge" class="badge normal">NORMAL</span>
+      </div>
+    </header>
+
+    <div id="ai-panel" style="background: #eff6ff; border: 1px solid #bfdbfe; padding: 15px; border-radius: 8px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+      <span style="font-size: 1.5em;">🤖</span>
+      <div>
+        <strong style="color: #1e3a8a;">AI Diagnostics Engine</strong>
+        <div id="ai-message" style="color: #1d4ed8; font-size: 0.95em; margin-top: 4px;">Analyzing telemetry...</div>
+      </div>
+    </div>
+
+    <section id="sensor-grid" class="grid"></section>
+
+    <div class="dashboard-row">
+      <section class="alerts-section">
+        <h2>⚠️ Active Alerts</h2>
+        <div id="alerts-list">No alerts. Plant operating normally.</div>
+      </section>
+      <section class="whatsapp-section">
+        <h2>📱 Operator Notifications</h2>
+        <div id="whatsapp-list"><em>No messages sent.</em></div>
+      </section>
+    </div>
+
+    <section>
+      <h2>🎮 Demo Controls</h2>
+      <button class="primary" onclick="simulate('normal')">✅ Normal</button>
+      <button onclick="simulate('membrane')">🧪 Membrane Fouling</button>
+      <button onclick="simulate('ph')">⚗️ pH Drop</button>
+      <button onclick="simulate('pump')">🔌 Pump Failure</button>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
