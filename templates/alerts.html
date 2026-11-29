@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AquaMind | Alerts & SOPs</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="sidebar">
+    <h1>💧 AquaMind</h1>
+    <div class="nav-item" onclick="window.location.href='/'">Dashboard</div>
+    <div class="nav-item" onclick="window.location.href='/add-plant'">Plants & Assets</div>
+    <div class="nav-item active">Alerts & SOPs</div>
+    <div class="nav-item" onclick="window.location.href='/reports'">Reports</div>
+  </div>
+
+  <div class="main-content">
+    <header>
+      <div class="plant-info">
+        <h2>SOP Knowledge Base</h2>
+        <p>Standard Operating Procedures for operator guidance.</p>
+      </div>
+    </header>
+
+    <div class="dashboard-row" style="grid-template-columns: 1fr;">
+      <div class="alert high">
+        <div class="alert-header">HIGH — Membrane fouling suspected</div>
+        <div class="alert-msg">Trigger: Membrane filtration pressure > 2.5 bar.</div>
+        <div class="sop">
+          <strong>SOP-MEM-01:</strong><br>
+          1. Inspect filtration system.<br>
+          2. Check pre-filter.<br>
+          3. Perform backwash per SOP-MEM-01.<br>
+          4. If pressure remains high after 30 min, contact supervisor.
+        </div>
+      </div>
+
+      <div class="alert medium">
+        <div class="alert-header">MEDIUM — Chemical imbalance - low pH</div>
+        <div class="alert-msg">Trigger: pH < 6.0.</div>
+        <div class="sop">
+          <strong>SOP-CHEM-02:</strong><br>
+          1. Verify pH probe calibration.<br>
+          2. Check dosing pump.<br>
+          3. Adjust alkaline dosing per SOP-CHEM-02.<br>
+          4. Retest after 15 min.
+        </div>
+      </div>
+
+      <div class="alert critical">
+        <div class="alert-header">CRITICAL — Pump failure detected</div>
+        <div class="alert-msg">Trigger: Main transfer pump status is OFF.</div>
+        <div class="sop">
+          <strong>SOP-PUMP-03:</strong><br>
+          1. Check pump power supply and motor overload.<br>
+          2. Do NOT restart until fault cleared.<br>
+          3. Notify maintenance immediately.
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
