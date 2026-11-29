@@ -34,6 +34,10 @@ def save_sensors(data):
 def home():
     return render_template("index.html")
 
+@app.route("/dashboard")
+def dashboard():
+    return render_template("dashboard.html")
+
 @app.route("/add-plant")
 def add_plant():
     return render_template("add_plant.html")
@@ -51,7 +55,6 @@ def api_sensors():
     data = load_sensors()
     alerts = evaluate(data["sensors"])
     
-    # Run the AI Engine
     ai_message = predict_failure(
         days_since_clean=45, 
         current_pressure=data["sensors"]["membrane_pressure_bar"],
@@ -86,7 +89,7 @@ def simulate():
 @app.route("/api/acknowledge", methods=["POST"])
 def acknowledge():
     alert_id = request.json.get("alert_id")
-    plant_name = request.json.get("plant_name", "Unknown Plant") # <-- NEW
+    plant_name = request.json.get("plant_name", "Unknown Plant")
     
     log = []
     if os.path.exists(LOG_FILE):
@@ -97,7 +100,7 @@ def acknowledge():
     log.append({
         "date": datetime.datetime.now().strftime("%d %b %Y, %H:%M"),
         "alert_id": alert_id, 
-        "plant": plant_name, # <-- NEW
+        "plant": plant_name,
         "operator": "Fizza (Admin)",
         "action": "Followed SOP instructions"
     })
@@ -120,30 +123,6 @@ def save_plant():
     if not plant_name:
         return jsonify({"ok": False, "error": "No name provided"})
         
-    # 1. Save to the list of plants
-    plants = []
-    if os.path.exists(PLANTS_FILE):
-        with open(PLANTS_FILE) as f:
-            plants = json.load(f)
-    if plant_name not in plants and len(plants) < 3:
-        plants.append(plant_name)
-        with open(PLANTS_FILE, "w") as f:
-            json.dump(plants, f, indent=2)
-            
-    # 2. UPDATE THE ACTIVE DASHBOARD PLANT
-    data = load_sensors()
-    data["plant"] = plant_name
-    save_sensors(data)
-        
-    return jsonify({"ok": True})
-
-@app.route("/api/save-plant", methods=["POST"])
-def save_plant():
-    plant_name = request.json.get("name")
-    if not plant_name:
-        return jsonify({"ok": False, "error": "No name provided"})
-        
-    # 1. Save to the list of plants
     plants = []
     if os.path.exists(PLANTS_FILE):
         with open(PLANTS_FILE) as f:
@@ -154,7 +133,6 @@ def save_plant():
         with open(PLANTS_FILE, "w") as f:
             json.dump(plants, f, indent=2)
             
-    # 2. UPDATE THE ACTIVE DASHBOARD PLANT
     data = load_sensors()
     data["plant"] = plant_name
     save_sensors(data)
@@ -168,10 +146,5 @@ def get_plants():
             return jsonify(json.load(f))
     return jsonify([])
 
-@app.route("/dashboard")
-def dashboard():
-    return render_template("dashboard.html")
-
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8080)
-  
