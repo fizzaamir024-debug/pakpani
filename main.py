@@ -37,6 +37,14 @@ def dashboard():
 def add_plant():
     return render_template("add_plant.html")
 
+@app.route("/alerts")
+def alerts_page():
+    return render_template("alerts.html")
+
+@app.route("/reports")
+def reports_page():
+    return render_template("reports.html")
+
 @app.route("/api/sensors")
 def api_sensors():
     data = load_sensors()
