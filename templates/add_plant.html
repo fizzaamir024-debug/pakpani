@@ -53,12 +53,26 @@
   </div>
 
   <script>
-    function submitPlant() {
+       async function submitPlant() {
       const name = document.getElementById('plantName').value;
       if(!name) { alert("Please enter a plant name."); return; }
-      alert("Success! Digital Twin created for " + name + ". Redirecting to dashboard...");
-      window.location.href = "/";
+      
+      // Send to Python backend
+      const res = await fetch("/api/save-plant", {
+        method: "POST", 
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({name: name})
+      });
+      
+      const data = await res.json();
+      if (data.ok) {
+        alert("Success! Digital Twin created for " + name + ". Redirecting to dashboard...");
+        window.location.href = "/";
+      } else {
+        alert("Error: " + data.error);
+      }
     }
+    
   </script>
 </body>
 </html>
