@@ -86,23 +86,22 @@ def simulate():
 @app.route("/api/acknowledge", methods=["POST"])
 def acknowledge():
     alert_id = request.json.get("alert_id")
-    log = []
+    plant_name = request.json.get("plant_name", "Unknown Plant") # <-- NEW
     
-    # Read existing logs if they exist
+    log = []
     if os.path.exists(LOG_FILE):
         with open(LOG_FILE) as f:
             log = json.load(f)
             
-    # Add the new acknowledgement
     import datetime
     log.append({
         "date": datetime.datetime.now().strftime("%d %b %Y, %H:%M"),
         "alert_id": alert_id, 
+        "plant": plant_name, # <-- NEW
         "operator": "Fizza (Admin)",
         "action": "Followed SOP instructions"
     })
     
-    # Save it back to the file
     with open(LOG_FILE, "w") as f:
         json.dump(log, f, indent=2)
         
