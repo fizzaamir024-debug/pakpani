@@ -1,0 +1,78 @@
+from flask import Flask, jsonify, render_template, request
+import json, os
+from rules import evaluate
+from ai_model import predict_failure
+
+app = Flask(__name__)
+DATA_FILE = "data/sensors.json"
+LOG_FILE = "data/maintenance_log.json"
+
+def load_sensors():
+    if not os.path.exists(DATA_FILE):
+        os.makedirs("data", exist_ok=True)
+        default_data = {
+            "plant": "Karachi Textile ETP - Unit 1",
+            "sensors": {
+                "ph": 7.0,
+                "flow_rate_m3h": 45.2,
+                "membrane_pressure_bar": 1.8,
+                "pump_status": "ON",
+                "turbidity_ntu": 12.4
+            }
+        }
+        with open(DATA_FILE, "w") as f:
+            json.dump(default_data, f, indent=2)
+    with open(DATA_FILE) as f:
+        return json.load(f)
+
+def save_sensors(data):
+    with open(DATA_FILE, "w") as f:
+        json.dump(data, f, indent=2)
+
+@app.route("/")
+def dashboard():
+    return render_template("dashboard.html")
+
+@app.route("/add-plant")
+def add_plant():
+    return render_template("add_plant.html")
+
+@app.route("/api/sensors")
+def api_sensors():
+    data = load_sensors()
+    alerts = evaluate(data["sensors"])
+    
+    # Run the AI Engine
+    ai_message = predict_failure(
+        days_since_clean=45, 
+        current_pressure=data["sensors"]["membrane_pressure_bar"],
+        current_ph=data["sensors"]["ph"]
+    )
+    
+    return jsonify({
+        "plant": data["plant"],
+        "sensors": data["sensors"],
+        "alerts": alerts,
+        "ai_prediction": ai_message
+    })
+
+@app.route("/api/simulate", methods=["POST"])
+def simulate():
+    data = load_sensors()
+    fault = request.json.get("fault")
+    if fault == "membrane":
+        data["sensors"]["membrane_pressure_bar"] = 3.2
+    elif fault == "ph":
+        data["sensors"]["ph"] = 5.2
+    elif fault == "pump":
+        data["sensors"]["pump_status"] = "OFF"
+    elif fault == "normal":
+        data["sensors"].update({
+            "ph": 7.0, "flow_rate_m3h": 45.2, "membrane_pressure_bar": 1.8,
+            "pump_status": "ON", "turbidity_ntu": 12.4
+        })
+    save_sensors(data)
+    return jsonify({"ok": True, "sensors": data["sensors"], "alerts": evaluate(data["sensors"])})
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=8080)
