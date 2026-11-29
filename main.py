@@ -120,14 +120,22 @@ def save_plant():
     if not plant_name:
         return jsonify({"ok": False, "error": "No name provided"})
         
+    # 1. Save to the list of plants
     plants = []
     if os.path.exists(PLANTS_FILE):
         with open(PLANTS_FILE) as f:
             plants = json.load(f)
+    if plant_name not in plants and len(plants) < 3:
+        plants.append(plant_name)
+        with open(PLANTS_FILE, "w") as f:
+            json.dump(plants, f, indent=2)
             
-    # Max 3 plants for the MVP
-    if len(plants) >= 3:
-        return jsonify({"ok": False, "error": "Maximum 3 plants allowed in MVP."})
+    # 2. UPDATE THE ACTIVE DASHBOARD PLANT
+    data = load_sensors()
+    data["plant"] = plant_name
+    save_sensors(data)
+        
+    return jsonify({"ok": True})
         
     # Add the new plant
     plants.append(plant_name)
