@@ -48,20 +48,13 @@
     </div>
   </div>
 
-  <script>
-    // We use a fake database for logs for the demo, but key it by the plant name
-    const mockLogs = {
-      "Karachi Textile ETP": [
-        {date: "29 Nov 2026, 10:15", alert_id: "MEM_HIGH_PRESSURE", action: "Backwash performed", operator: "Fizza (Admin)"}
-      ]
-    };
-
+   <script>
     async function loadPlants() {
       const res = await fetch("/api/get-plants");
       const plants = await res.json();
       const tabsContainer = document.getElementById("plant-tabs");
       
-      tabsContainer.innerHTML = ""; // Clear existing tabs
+      tabsContainer.innerHTML = ""; 
       
       if (plants.length === 0) {
         tabsContainer.innerHTML = "<p style='color: #64748b;'>No plants added yet. Go to <b>Plants & Assets</b> to add one.</p>";
@@ -70,7 +63,6 @@
         return;
       }
 
-      // Create a button for each plant
       plants.forEach((plant, index) => {
         const btn = document.createElement("button");
         btn.textContent = plant;
@@ -79,32 +71,35 @@
         tabsContainer.appendChild(btn);
       });
 
-      // Automatically select the first plant
       selectPlant(plants[0], 0, plants.length);
     }
 
-    function selectPlant(plantName, index, totalPlants) {
-      // Highlight the correct button
+    // Changed this to ASYNC so it can fetch real logs from Python!
+    async function selectPlant(plantName, index, totalPlants) {
       for (let i = 0; i < totalPlants; i++) {
         const btn = document.getElementById(`btn-plant-${i}`);
         if (btn) btn.className = (i === index) ? 'primary' : '';
       }
 
-      // Update title
       document.getElementById('report-title').textContent = "Maintenance History: " + plantName;
 
-      // Get logs for this specific plant (Fallback to empty if no logs yet)
-      const logs = mockLogs[plantName] || [];
-      const table = document.getElementById("log-table-body");
+      // FETCH REAL LOGS FROM PYTHON BACKEND
+      const res = await fetch("/api/get-logs");
+      const allLogs = await res.json();
       
+      // Filter logs to only show the ones for this specific plant!
+      const logs = allLogs.filter(log => log.plant === plantName);
+
+      const table = document.getElementById("log-table-body");
       table.innerHTML = ""; 
       
       if (logs.length === 0) {
-        table.innerHTML = "<tr><td colspan='4' style='padding: 10px; color: #64748b;'>No maintenance logs recorded for this plant yet.</td></tr>";
+        table.innerHTML = "<tr><td colspan='4' style='padding: 10px; color: #64748b;'>No maintenance logs recorded for this plant yet. Go to the dashboard and acknowledge an alert!</td></tr>";
         return;
       }
       
-      logs.forEach(log => {
+      // Show newest first
+      logs.reverse().forEach(log => {
         table.innerHTML += `
           <tr style="border-bottom: 1px solid #e2e8f0;">
             <td style="padding: 10px;">${log.date}</td>
@@ -116,8 +111,8 @@
       });
     }
 
-    // Load the plants when the page opens
     loadPlants();
   </script>
+
 </body>
 </html>
