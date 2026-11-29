@@ -6,6 +6,7 @@ from ai_model import predict_failure
 app = Flask(__name__)
 DATA_FILE = "data/sensors.json"
 LOG_FILE = "data/maintenance_log.json"
+PLANTS_FILE = "data/plants.json"
 
 def load_sensors():
     if not os.path.exists(DATA_FILE):
@@ -111,6 +112,35 @@ def acknowledge():
 def get_logs():
     if os.path.exists(LOG_FILE):
         with open(LOG_FILE) as f:
+            return jsonify(json.load(f))
+    return jsonify([])
+
+@app.route("/api/save-plant", methods=["POST"])
+def save_plant():
+    plant_name = request.json.get("name")
+    if not plant_name:
+        return jsonify({"ok": False, "error": "No name provided"})
+        
+    plants = []
+    if os.path.exists(PLANTS_FILE):
+        with open(PLANTS_FILE) as f:
+            plants = json.load(f)
+            
+    # Max 3 plants for the MVP
+    if len(plants) >= 3:
+        return jsonify({"ok": False, "error": "Maximum 3 plants allowed in MVP."})
+        
+    # Add the new plant
+    plants.append(plant_name)
+    with open(PLANTS_FILE, "w") as f:
+        json.dump(plants, f, indent=2)
+        
+    return jsonify({"ok": True})
+
+@app.route("/api/get-plants")
+def get_plants():
+    if os.path.exists(PLANTS_FILE):
+        with open(PLANTS_FILE) as f:
             return jsonify(json.load(f))
     return jsonify([])
 
