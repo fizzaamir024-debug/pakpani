@@ -12,7 +12,7 @@ def load_sensors():
     if not os.path.exists(DATA_FILE):
         os.makedirs("data", exist_ok=True)
         default_data = {
-            "plant": "Karachi Textile ETP - Unit 1",
+            "plant": "Karachi Textile ETP",
             "sensors": {
                 "ph": 7.0,
                 "flow_rate_m3h": 45.2,
